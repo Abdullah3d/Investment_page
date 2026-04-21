@@ -66,3 +66,15 @@
         </div>
     </div>
 </section>
+
+<!-- Video modal -->
+<div *ngIf="showVideo" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50">
+    <button (click)="closeVideo()" class="absolute top-6 right-6 text-white text-3xl font-bold">
+        X
+    </button>
+    <!-- video -->
+    <div class="w-[90%] md:w-[70%] lg:w-[60%] aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
+        <iframe class="w-full h-full" [src]="videoUrl" frameborder="0" allow="autoplay; encrypted-media"
+            allowfullscreen></iframe>
+    </div>
+</div>

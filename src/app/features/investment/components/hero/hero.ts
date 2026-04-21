@@ -1,13 +1,21 @@
+import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 declare var AOS: any;
+
 @Component({
   selector: 'app-hero',
-  imports: [],
   templateUrl: './hero.html',
+  imports: [CommonModule],
   styleUrl: './hero.css',
 })
 export class HeroComponent implements OnInit {
+
+  showVideo = false;
+  videoUrl!: SafeResourceUrl;
+
+  constructor(private sanitizer: DomSanitizer) { }
 
   ngOnInit() {
     if (typeof AOS !== 'undefined') {
@@ -27,8 +35,17 @@ export class HeroComponent implements OnInit {
     }
   }
 
+  // ✅ OPEN MODAL VIDEO
   openVideo() {
-    window.open('https://youtu.be/NC1LoyaORYA', '_blank');
+    this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
+      'https://www.youtube.com/embed/NC1LoyaORYA?autoplay=1'
+    );
+    this.showVideo = true;
+  }
+
+  // ✅ CLOSE MODAL
+  closeVideo() {
+    this.showVideo = false;
   }
 
   @HostListener('window:scroll', [])
