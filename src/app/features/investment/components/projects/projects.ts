@@ -1,0 +1,18 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-projects',
+  standalone: true,
+  templateUrl: './projects.html',
+  styleUrl: './projects.css',
+})
+export class Projects {
+
+  scrollToForm() {
+    const el = document.getElementById('investment-form');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+}
