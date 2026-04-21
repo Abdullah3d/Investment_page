@@ -12,60 +12,92 @@
             <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">
                 Our Investment <span class="text-emerald-600">Projects</span>
             </h2>
+
+            <p class="text-gray-500 mt-4 max-w-2xl mx-auto">
+                Compare projects and choose where to invest based on your goals and risk preference.
+            </p>
         </div>
 
-        <!-- ✅ PROJECT SWITCH (TAB) -->
+        <!-- TAB SWITCH -->
         <div class="flex justify-center gap-4 mb-10">
             <button (click)="activeProject = 'gg'" [class.bg-emerald-600]="activeProject === 'gg'"
-                [class.text-white]="activeProject === 'gg'" class="px-6 py-3 rounded-xl font-bold border transition">
+                [class.text-white]="activeProject === 'gg'"
+                class="px-6 py-3 rounded-xl font-bold border transition-all">
                 Green Grocery
             </button>
 
             <button (click)="activeProject = 'horeca'" [class.bg-emerald-600]="activeProject === 'horeca'"
                 [class.text-white]="activeProject === 'horeca'"
-                class="px-6 py-3 rounded-xl font-bold border transition">
+                class="px-6 py-3 rounded-xl font-bold border transition-all">
                 GG HoReCa
             </button>
         </div>
 
-        <!-- ✅ DETAILS PANEL -->
-        <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-xl">
+        <!-- DETAILS PANEL -->
+        <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-xl transition-all">
 
-            <!-- GREEN GROCERY -->
-            <div *ngIf="activeProject === 'gg'">
-                <h3 class="text-2xl font-bold mb-4">Green Grocery</h3>
+            <!-- TITLE -->
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-2xl font-bold">
+                    {{ projects[activeProject].name }}
+                </h3>
 
-                <p class="text-gray-600 mb-4">
-                    Our flagship retail ecosystem focusing on chemical-free and authentic food products.
-                </p>
+                <span class="text-xs bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full">
+                    {{ projects[activeProject].tag }}
+                </span>
+            </div>
 
-                <ul class="text-gray-600 space-y-2">
-                    <li>✔ ROI: Up to 80% (profit sharing)</li>
-                    <li>✔ Duration: 12 months</li>
-                    <li>✔ Model: Mudaraba partnership</li>
-                    <li>✔ Risk: Business performance based</li>
+            <!-- DESCRIPTION -->
+            <p class="text-gray-600 mb-6">
+                {{ projects[activeProject].desc }}
+            </p>
+
+            <!-- HOW IT WORKS -->
+            <div class="mb-6">
+                <h4 class="font-semibold mb-3 text-gray-800">How it works:</h4>
+                <ul class="space-y-2 text-gray-600">
+                    <li *ngFor="let p of projects[activeProject].points">
+                        ✔ {{ p }}
+                    </li>
                 </ul>
             </div>
 
-            <!-- HORECA -->
-            <div *ngIf="activeProject === 'horeca'">
-                <h3 class="text-2xl font-bold mb-4">GG HoReCa</h3>
+            <!-- INFO GRID -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm md:text-base mb-6">
 
-                <p class="text-gray-600 mb-4">
-                    Supplying premium raw materials to Hotels, Restaurants, and Cafes.
-                </p>
+                <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-gray-500 text-xs">ROI</p>
+                    <p class="font-bold">{{ projects[activeProject].roi }}</p>
+                </div>
 
-                <ul class="text-gray-600 space-y-2">
-                    <li>✔ ROI: Competitive profit share</li>
-                    <li>✔ Duration: 6–12 months</li>
-                    <li>✔ Model: B2B supply chain</li>
-                    <li>✔ Risk: Market demand based</li>
-                </ul>
+                <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-gray-500 text-xs">Duration</p>
+                    <p class="font-bold">{{ projects[activeProject].duration }}</p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-gray-500 text-xs">Model</p>
+                    <p class="font-bold">{{ projects[activeProject].model }}</p>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-xl text-center">
+                    <p class="text-gray-500 text-xs">Risk</p>
+                    <p class="font-bold">{{ projects[activeProject].risk }}</p>
+                </div>
+
             </div>
 
-            <!-- BUTTON -->
+            <!-- INVESTOR TIP -->
+            <p class="text-sm text-gray-500 mb-6 text-center">
+                👉 Best for:
+                <span class="font-semibold text-gray-700">
+                    {{ projects[activeProject].bestFor }}
+                </span>
+            </p>
+
+            <!-- CTA -->
             <button (click)="scrollToForm()"
-                class="mt-6 w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600">
+                class="w-full bg-emerald-500 text-white py-3 rounded-xl font-bold hover:bg-emerald-600 transition">
                 Invest Now
             </button>
 
