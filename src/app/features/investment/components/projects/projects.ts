@@ -8,11 +8,13 @@ import { Component } from '@angular/core';
 })
 export class Projects {
 
+  // ✅ default open
+  activeProject: string = 'gg';
+
   scrollToForm() {
     const el = document.getElementById('investment-form');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   }
-
 }
